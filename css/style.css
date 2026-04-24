@@ -1,33 +1,40 @@
+/* --- BIẾN TOÀN CỤC --- */
+:root {
+    --bg-color: #e0e4e8;
+    --ios-blue: #007aff;
+    --ios-red: #ff3b30;
+    --ios-green: #34c759;
+    --phone-dark: #1a1a1a;
+}
+
 /* --- BỐ CỤC CHUNG --- */
 body {
     display: flex;
-    flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 50px; /* Khoảng cách rộng rãi giữa 2 máy */
+    gap: 50px;
     flex-wrap: wrap;
-    background-color: #e0e4e8;
+    background-color: var(--bg-color);
     min-height: 100vh;
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, system-ui, sans-serif;
 }
 
 /* --- KHUNG MÁY ĐIỆN THOẠI --- */
 .phone-container {
     width: 300px;
-    height: 600px;
-    background: #1a1a1a; /* Màu đen carbon */
+    height: 480px;
+    background: var(--phone-dark);
     border-radius: 45px;
     padding: 12px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
-                inset 0 0 2px 2px #444; /* Viền kim loại giả lập */
     border: 6px solid #2d2d2d;
     position: relative;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 0 2px 2px #444;
 }
 
-/* Giả lập loa thoại trên đỉnh */
+/* Loa thoại */
 .phone-container::before {
     content: "";
     position: absolute;
@@ -42,44 +49,59 @@ body {
 }
 
 .phone-title {
-    color: #888;
+    color: #000000;
     font-size: 0.9em;
     text-transform: uppercase;
     letter-spacing: 2px;
     text-align: center;
-    margin: 15px 0 10px 0;
+    margin: 18px 0 10px 0;
 }
 
 /* --- MÀN HÌNH --- */
 .screen {
+    position: relative;
     background: #fff;
     width: 100%;
-    flex-grow: 1;
+    flex-grow: 1; /* Tự động lấp đầy khoảng trống */
+    height: auto;
     border-radius: 30px;
     overflow: hidden;
+    margin-bottom: 5px;
     display: flex;
     flex-direction: column;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Thanh trạng thái chuyên nghiệp */
+/* Lớp phủ tắt máy (Tối ưu mượt mà hơn) */
+.screen-overlay {
+    position: absolute;
+    inset: 0; /* Viết tắt cho top, left, bottom, right: 0 */
+    background: #000000;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.screen-overlay.is-off {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+/* --- TRẠNG THÁI & NỘI DUNG --- */
 .status-bar {
-    background: #f8f9fa;
+    background: rgba(248, 249, fa, 0.9);
     padding: 12px 20px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
     font-size: 12px;
     font-weight: 700;
-    color: #333;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #000000;
+    color: white;
 }
 
-.battery-level {
-    color: #28a745;
-}
-
-/* --- HỆ THỐNG NÚT BẤM --- */
 .function-center {
     padding: 20px;
     display: flex;
@@ -89,92 +111,75 @@ body {
     height: 100%;
 }
 
+/* --- HỆ THỐNG NÚT BẤM --- */
 .btn {
     width: 100%;
-    padding: 16px 10px; /* Nút siêu to, dễ bấm */
+    padding: 14px;
     border: none;
-    border-radius: 14px;
-    background: #007aff; /* Màu xanh iOS */
+    border-radius: 12px;
+    background: var(--ios-blue);
     color: white;
     font-weight: 600;
-    font-size: 15px;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 6px rgba(0, 122, 255, 0.15);
+    transition: 0.2s;
 }
 
-.btn:hover {
-    background: #0063d1;
-    transform: scale(1.02);
-}
+.btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn:active { transform: scale(0.97); }
 
-.btn:active {
-    transform: scale(0.98);
-}
+[id^="btn-off"] { background: var(--ios-red); }
+.btn-save { background: var(--ios-green); }
 
-/* Nút OFF màu đỏ nhẹ */
-[id^="btn-off"] {
-    background: #ff3b30;
-    margin-top: 10px;
-}
+/* --- PHONG CÁCH RIÊNG --- */
 
-/* Nút ON tròn lớn khi máy tắt */
-[id^="btn-on"] {
-    background: #34c759;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    font-size: 18px;
-    margin: auto;
-    box-shadow: 0 10px 20px rgba(52, 199, 89, 0.3);
+/* IPHONE */
+.phone-container.iphone {
+    background: #f5f5f7;
+    border-color: #d2d2d7;
 }
+.iphone .screen { 
+    background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGWCi-MMLbtK4fZchjx8cW22unixEv09Jk9w&s') center/cover; 
+}
+.iphone .physical-btn { width: 50px; height: 50px; border-radius: 50%; }
 
-/* --- HIỂN THỊ TIN NHẮN --- */
-.msg-display {
-    padding: 15px;
+/* NOKIA */
+.phone-container.nokia {
+    background: #004f9e;
+    border-color: #003a75;
+    border-radius: 25px;
+}
+.nokia .screen { 
+    background: url("https://i.pinimg.com/736x/4a/78/b1/4a78b1cfeb6bfb14c16296e9f3dc7967.jpg") center/cover; 
+}
+.nokia .btn { border-radius: 4px; border-bottom: 3px solid #222; }
+
+/* --- NÚT VẬT LÝ --- */
+.phone-footer {
+    height: 50px;
     display: flex;
-    flex-direction: column;
-    height: 100%;
+    justify-content: center;
+    align-items: center;
 }
 
-.msg-display h3 {
-    margin: 0 0 15px 0;
-    font-size: 1.2em;
-    color: #1a1a1a;
-    border-bottom: 2px solid #007aff;
-    padding-bottom: 5px;
+.physical-btn {
+    width: 60px;
+    height: 25px;
+    background: #333;
+    border: 2px solid #444;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+    transition: 0.2s;
 }
 
-.msg-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 15px 0;
-    flex-grow: 1;
-    overflow-y: auto;
-}
+.physical-btn:active { transform: scale(0.9); background: #111; }
 
-.msg-list li {
-    background: #f1f2f6;
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 8px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: #2f3542;
-    border-left: 4px solid #007aff;
-    word-break: break-all;
-}
-
-/* Nút Quay lại trong màn hình tin nhắn */
-[id^="back-to-menu"] {
-    background: #8e8e93;
-}
-
-/* --- TÙY CHỈNH THANH CUỘN --- */
-.msg-list::-webkit-scrollbar {
-    width: 4px;
-}
-.msg-list::-webkit-scrollbar-thumb {
-    background: #ccc;
-    border-radius: 10px;
+/* Textarea soạn tin */
+.phone-textarea {
+    width: 100%;
+    height: 120px;
+    border-radius: 8px;
+    padding: 10px;
+    resize: none;
+    box-sizing: border-box;
 }

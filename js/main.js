@@ -1,9 +1,10 @@
-let iphone = new Phone("phone-wrapper", 1);
+let nokia = new Phone("phone-wrapper", 1, "Nokia");
 
-let iphone2 = new Phone("phone-wrapper2", 2);
+let iphone = new Phone("phone-wrapper2", 2, "Iphone");
 
 
-iphone.setReceiver(iphone2);
-iphone2.setReceiver(iphone);
+iphone.setReceiver(nokia);
+nokia.setReceiver(iphone);
+
+nokia.draw();
 iphone.draw();
-iphone2.draw();
